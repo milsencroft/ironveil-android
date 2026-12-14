@@ -130,7 +130,7 @@ class MainActivity : ComponentActivity() {
 
         swipe = SwipeRefreshLayout(this).apply {
             addView(web, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            setOnRefreshListener { web.reload() }
+            isEnabled = false  // no pull-to-refresh: the app refreshes itself, and pinch-zooming charts no longer reloads the page
             // only pull-to-refresh when the page is scrolled to the top
             setOnChildScrollUpCallback { _, _ -> web.scrollY > 0 }
         }
